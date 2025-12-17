@@ -1,0 +1,77 @@
+plugins {
+    id 'java'
+    id 'io.github.goooler.shadow' version '8.1.8'
+}
+
+group = 'com.endercrest.voidspawn'
+version = '1.21.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+    maven {
+        name = 'CodeMC'
+        url = 'https://repo.codemc.org/repository/maven-public'
+    }
+    maven {
+        name = 'bg-repo'
+        url = 'https://repo.bg-software.com/repository/api/'
+    }
+}
+
+dependencies {
+    // Use Paper API as the base - compatible with both Paper and Folia
+    compileOnly 'io.papermc.paper:paper-api:1.21.3-R0.1-SNAPSHOT'
+    
+    compileOnly 'com.bgsoftware:SuperiorSkyblockAPI:2024.3'
+    compileOnly 'world.bentobox:bentobox:2.5.4-SNAPSHOT'
+    implementation 'org.bstats:bstats-bukkit:1.8'
+    compileOnly 'org.jetbrains:annotations:20.1.0'
+    
+    testImplementation 'junit:junit:4.13.1'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+processResources {
+    def props = [
+        'project': [
+            'name': project.name,
+            'version': project.version,
+            'url': 'endercrest.com'
+        ]
+    ]
+    
+    inputs.property('version', project.version)
+    filteringCharset 'UTF-8'
+    
+    filesMatching('plugin.yml') {
+        expand props
+    }
+}
+
+shadowJar {
+    archiveClassifier.set('')
+    archiveBaseName.set('VoidSpawn')
+    
+    relocate 'org.bstats', 'com.endercrest.voidspawn.bstats'
+    
+    dependencies {
+        include(dependency('org.bstats:bstats-bukkit'))
+    }
+}
+
+build {
+    dependsOn shadowJar
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}

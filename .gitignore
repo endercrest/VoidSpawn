@@ -1,6 +1,12 @@
 *.iml
 
-# Maven Project
+# Gradle Project
+.gradle/
+build/
+gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Maven Project (legacy - removed)
 target/
 pom.xml.tag
 pom.xml.releaseBackup

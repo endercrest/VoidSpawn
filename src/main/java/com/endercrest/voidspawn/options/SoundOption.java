@@ -15,9 +15,9 @@ public class SoundOption extends BaseOption<Sound> {
 
     static {
         try {
-            // Use reflection to get all available sounds
-            for (Sound sound : Sound.class.getEnumConstants()) {
-                sounds.add(sound.name());
+            // Get all available sounds from the registry
+            for (Sound sound : Sound.values()) {
+                sounds.add(sound.getKey().getKey().toUpperCase());
             }
         } catch (Exception e) {
             System.err.println("Error initializing sounds: " + e.getMessage());
@@ -34,8 +34,15 @@ public class SoundOption extends BaseOption<Sound> {
         if (value == null) return Optional.empty();
 
         try {
-            return Optional.of(Sound.valueOf(value.toUpperCase()));
-        } catch (IllegalArgumentException e) {
+            // Try to match by key
+            for (Sound sound : Sound.values()) {
+                if (sound.getKey().getKey().equalsIgnoreCase(value) || 
+                    sound.getKey().toString().equalsIgnoreCase(value)) {
+                    return Optional.of(sound);
+                }
+            }
+            return Optional.empty();
+        } catch (Exception e) {
             return Optional.empty();
         }
     }
