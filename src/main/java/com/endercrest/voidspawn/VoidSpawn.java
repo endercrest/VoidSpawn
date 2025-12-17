@@ -4,6 +4,7 @@ import java.util.logging.Level;
 
 import com.endercrest.voidspawn.commands.VoidSpawnTabCompleter;
 import com.endercrest.voidspawn.utils.MessageUtil;
+import com.endercrest.voidspawn.utils.ServerUtil;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
@@ -42,9 +43,17 @@ public class VoidSpawn extends JavaPlugin {
         command.setExecutor(commandHandler);
         command.setTabCompleter(new VoidSpawnTabCompleter(commandHandler));
 
-        Bukkit.getScheduler().runTaskTimer(this, new TouchTracker(), 5, 5);
+        // Start touch tracker with appropriate scheduler
+        if (ServerUtil.isFolia()) {
+            // Folia: Use global region scheduler for repeating task
+            Bukkit.getGlobalRegionScheduler().runAtFixedRate(this, task -> new TouchTracker().run(), 5, 5);
+        } else {
+            // Paper/Spigot: Use traditional scheduler
+            Bukkit.getScheduler().runTaskTimer(this, new TouchTracker(), 5, 5);
+        }
 
         log("&ev" + getDescription().getVersion() + " by EnderCrest enabled");
+        log("&eDetected server type: " + ServerUtil.getServerType());
     }
 
     public void onDisable(){

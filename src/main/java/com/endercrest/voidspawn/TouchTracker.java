@@ -14,10 +14,14 @@ public class TouchTracker implements Runnable {
 
     @Override
     public void run() {
+        // Folia-compatible: Process each player in their own region context
         for (Player player: Bukkit.getOnlinePlayers()) {
-            if(player.getLocation().getBlock().getRelative(BlockFace.DOWN).getType().isSolid() && !isConflictingBlock(player.getLocation().getBlock().getRelative(BlockFace.DOWN).getType())){
-                TeleportManager.getInstance().setPlayerLocation(player, player.getLocation());
-            }
+            // Schedule the task to run in the player's entity region
+            player.getScheduler().run(VoidSpawn.getPlugin(VoidSpawn.class), task -> {
+                if(player.getLocation().getBlock().getRelative(BlockFace.DOWN).getType().isSolid() && !isConflictingBlock(player.getLocation().getBlock().getRelative(BlockFace.DOWN).getType())){
+                    TeleportManager.getInstance().setPlayerLocation(player, player.getLocation());
+                }
+            }, null);
         }
     }
 

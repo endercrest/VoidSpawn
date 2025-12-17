@@ -1,5 +1,6 @@
 package com.endercrest.voidspawn;
 
+import com.endercrest.voidspawn.utils.ServerUtil;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataContainer;
@@ -46,7 +47,7 @@ public class TeleportManager {
             return TeleportResult.INVALID_WORLD;
         }
         Location location = new Location(world, x, y, z, yaw, pitch);
-        player.teleport(location);
+        ServerUtil.teleport(player, location);
         return TeleportResult.SUCCESS;
     }
 
@@ -82,7 +83,7 @@ public class TeleportManager {
                 Location newLoc = new Location(loc.getWorld(), loc.getX() + i, loc.getWorld().getHighestBlockYAt(loc.getBlockX() + i, loc.getBlockZ()), loc.getZ());
                 Location newLocBelow = new Location(loc.getWorld(), loc.getX() + i, loc.getWorld().getHighestBlockYAt(loc.getBlockX() + i, loc.getBlockZ()) - 1, loc.getZ());
                 if (!newLocBelow.getBlock().getType().equals(Material.AIR)) {
-                    p.teleport(newLoc);
+                    ServerUtil.teleport(p, newLoc);
                     return TeleportResult.SUCCESS;
                 }
             }
@@ -90,14 +91,14 @@ public class TeleportManager {
                 Location newLoc = new Location(loc.getWorld(), loc.getX(), loc.getWorld().getHighestBlockYAt(loc.getBlockX(), loc.getBlockZ() + i), loc.getZ() + i);
                 Location newLocBelow = new Location(loc.getWorld(), loc.getX(), loc.getWorld().getHighestBlockYAt(loc.getBlockX(), loc.getBlockZ()) - 1, loc.getZ() + i);
                 if (!newLocBelow.getBlock().getType().equals(Material.AIR)) {
-                    p.teleport(newLoc);
+                    ServerUtil.teleport(p, newLoc);
                     return TeleportResult.SUCCESS;
                 }
             }
-            p.teleport(loc.getWorld().getSpawnLocation());
+            ServerUtil.teleport(p, loc.getWorld().getSpawnLocation());
             return TeleportResult.SUCCESS;
         }
-        p.teleport(loc);
+        ServerUtil.teleport(p, loc);
         return TeleportResult.SUCCESS;
     }
 

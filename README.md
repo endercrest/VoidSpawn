@@ -12,7 +12,7 @@ VoidSpawn is an easy-to-use plugin built for Bukkit & Spigot where the player is
 Requirements
 ------
 * Java 21+
-* Spigot MC 1.21.1+ (1.21.1-R0.1-SNAPSHOT or Higher)
+* Paper MC 1.21.3+ or Folia 1.21.8+ (Automatically detects server type)
 * ~~uSkyBlock 2.7.5 (Optional) - Adds additional features.~~ (See https://github.com/endercrest/VoidSpawn/issues/107)
 * BentoBox 2.5.4 (Optional) - Adds additional features.
 * SuperiorSkyblock2 2024.3 (Optional) - Adds additional features.
@@ -20,9 +20,11 @@ Requirements
 VoidSpawn 1.17.0 and above only supports MC/Spigot 1.13 and above. For MC/Spigot versions below,
 there are unsupported versions under the releases tab.
 
+**Note:** This version supports both Paper and Folia! The plugin automatically detects the server type and uses the appropriate APIs.
+
 Compiling
 ------
-Requires **Maven 3** & **Git**
+Requires **Gradle 8.5+** & **Git**
 
 Begin by cloning the repository.
 ```
@@ -34,7 +36,11 @@ cd VoidSpawn
 ```
 Next, Compile the project.
 ```
-mvn install
+./gradlew build
+```
+Or on Windows:
+```
+.\gradlew.bat build
 ```
 
 Contributing
